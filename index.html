@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soignon & Maestrella — Paid Media Proposal | Core Digital Expansion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #005ccf;
+    --black: #1e1e1e;
+    --gray: #e5e5e5;
+    --gray-mid: #666;
+    --gray-light: #f7f7f7;
+    --cyan: #7dd3e8;
+    --mint: #6bc4a6;
+    --sidebar-w: 260px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--black);
+    background: #fff;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5 { font-family: 'Space Grotesk', sans-serif; line-height: 1.2; }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    width: var(--sidebar-w);
+    position: fixed; top: 0; left: 0; bottom: 0;
+    background: var(--black);
+    padding: 2rem 0;
+    overflow-y: auto;
+    z-index: 100;
+  }
+  .sidebar-header {
+    padding: 0 1.5rem 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 1rem;
+  }
+  .sidebar-logo { height: 24px; width: auto; margin-bottom: 0.5rem; }
+  .sidebar-title {
+    font-size: 0.6rem; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+  .sidebar-nav { padding: 0 0.75rem; }
+  .sidebar-group { margin-bottom: 1.25rem; }
+  .sidebar-group-label {
+    font-size: 0.55rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    padding: 0 0.75rem; margin-bottom: 0.4rem;
+  }
+  .sidebar-link {
+    display: block;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.78rem; font-weight: 400;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    line-height: 1.4;
+  }
+  .sidebar-link:hover { color: #fff; background: rgba(255,255,255,0.06); }
+  .sidebar-link.active { color: #ffffff; background: rgba(0,92,207,0.25); font-weight: 600; }
+  .sidebar-cta {
+    margin: 1.5rem 1.5rem 0;
+    padding: 1rem;
+    background: rgba(0,92,207,0.15);
+    border-radius: 8px;
+    text-align: center;
+  }
+  .sidebar-cta a { font-size: 0.75rem; font-weight: 600; color: var(--cyan); text-decoration: none; }
+  .sidebar-cta p { font-size: 0.6rem; color: rgba(255,255,255,0.35); margin-top: 0.3rem; }
+
+  /* ── Main ── */
+  .main { margin-left: var(--sidebar-w); overflow-x: hidden; }
+
+  .section { padding: 80px 48px; }
+  .section-dark { background: var(--black); color: #fff; }
+  .section-gray { background: #f5f5f5; }
+
+  .section-label {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--blue); font-weight: 700; margin-bottom: 12px;
+  }
+  .section-title { font-size: 36px; font-weight: 700; margin-bottom: 16px; }
+  .section-desc { font-size: 17px; color: var(--gray-mid); max-width: 720px; margin-bottom: 40px; line-height: 1.7; }
+  .section-dark .section-desc { color: rgba(255,255,255,.6); }
+  .section-dark .section-label { color: var(--cyan); }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative; overflow: hidden; min-height: 100vh;
+  }
+  .hero-canvas-wrap {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 0;
+  }
+  .hero-canvas-wrap canvas { display: block; width: 100%; height: 100%; }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 100px 48px 80px;
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .hero-content::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(10,10,18,0.7) 0%, rgba(10,10,18,0.3) 100%);
+    z-index: -1;
+  }
+  .hero-badge {
+    display: inline-block; align-self: flex-start; max-width: fit-content;
+    font-size: 12px; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--cyan); font-weight: 700;
+    background: rgba(125,211,232,.12); border: 1px solid rgba(125,211,232,.2);
+    padding: 6px 16px; border-radius: 100px; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 4vw, 48px); font-weight: 700;
+    margin-bottom: 20px; max-width: 700px; line-height: 1.1; color: #fff;
+  }
+  .hero-subtitle {
+    font-size: 18px; color: rgba(255,255,255,0.7);
+    max-width: 600px; line-height: 1.7; margin-bottom: 32px;
+  }
+  .hero-mission {
+    font-size: 14px; color: rgba(255,255,255,0.55);
+    max-width: 500px; line-height: 1.6;
+    padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.15);
+  }
+
+  /* ── Grids ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+  /* ── Cards ── */
+  .card {
+    background: #fff; border: 1px solid var(--gray);
+    border-radius: 12px; padding: 32px 28px;
+  }
+  .card-dark {
+    background: #2a2a2a; border: 1px solid rgba(255,255,255,.06); color: #fff;
+  }
+  .card-muted { background: #f5f5f5; border: 1px solid var(--gray); }
+  .card h3 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  .card h4 { font-size: 15px; color: var(--gray-mid); font-weight: 500; margin-bottom: 16px; }
+  .card-dark h4 { color: rgba(255,255,255,.5); }
+  .card ul { list-style: none; }
+  .card ul li {
+    padding: 8px 0; font-size: 14px;
+    display: flex; align-items: flex-start; gap: 10px; line-height: 1.5;
+  }
+  .card ul li .icon { flex-shrink: 0; width: 20px; text-align: center; font-size: 14px; margin-top: 2px; }
+  .icon-x { color: #c0392b; }
+  .icon-check { color: var(--mint); }
+
+  /* ── Stat cards ── */
+  .stat-card {
+    background: #fff; border: 1px solid var(--gray);
+    border-radius: 12px; padding: 24px 20px; text-align: center;
+  }
+  .stat-card .big { font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; color: var(--blue); }
+  .stat-card .label { font-size: 13px; color: var(--gray-mid); margin-top: 4px; }
+
+  /* ── Before/After ── */
+  .before-after-wrap {
+    position: relative; display: grid; grid-template-columns: 1fr 1fr;
+    gap: 24px; margin-bottom: 40px;
+  }
+  .arrow-circle {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 48px; height: 48px; background: var(--blue);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 2;
+  }
+  .arrow-circle svg { width: 20px; height: 20px; fill: #fff; }
+
+  /* ── Pricing blocks ── */
+  .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+
+  .pricing-block {
+    background: #fff; border: 1px solid var(--gray);
+    border-radius: 12px; padding: 32px 28px; border-left-width: 4px;
+  }
+  .pricing-block.border-blue { border-left-color: var(--blue); }
+  .pricing-block.border-mint { border-left-color: var(--mint); }
+  .pricing-block.border-cyan { border-left-color: var(--cyan); }
+  .pricing-block.featured { border: 2px solid var(--blue); border-left-width: 4px; border-left-color: var(--blue); }
+
+  .pricing-block .pkg-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+    font-weight: 700; margin-bottom: 8px;
+  }
+  .pricing-block h4 {
+    font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700;
+    margin-bottom: 8px; color: var(--black);
+  }
+  .pricing-block .big-price {
+    font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700;
+    color: var(--black); margin-bottom: 4px;
+  }
+  .pricing-block .price-sub { font-size: 13px; color: var(--gray-mid); margin-bottom: 20px; }
+  .pricing-block ul { list-style: none; }
+  .pricing-block ul li {
+    padding: 6px 0; font-size: 13px;
+    display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; color: #444;
+  }
+  .pricing-block ul li .icon { flex-shrink: 0; color: var(--blue); margin-top: 2px; }
+  .pricing-block .note { font-size: 12px; color: var(--gray-mid); margin-top: 16px; font-style: italic; }
+
+  /* ── Callout ── */
+  .callout {
+    border-left: 4px solid var(--mint); background: #f7faf9;
+    border-radius: 0 8px 8px 0; padding: 20px 24px;
+    font-size: 14px; color: var(--gray-mid); line-height: 1.7; margin-top: 24px;
+  }
+  .callout + .callout { margin-top: 16px; }
+  .callout-blue { border-left-color: var(--blue); background: rgba(0,92,207,.04); }
+  .callout strong { color: var(--black); }
+
+  /* ── Explainer box ── */
+  .explainer {
+    background: var(--gray-light); border-radius: 12px; padding: 32px;
+    margin-top: 40px;
+  }
+  .explainer h3 { font-size: 18px; margin-bottom: 12px; }
+  .explainer p { font-size: 15px; color: var(--gray-mid); line-height: 1.7; }
+
+  /* ── Compare table ── */
+  .compare-wrap { margin-bottom: 40px; overflow-x: auto; }
+  .compare-table {
+    width: 100%; border-collapse: collapse; font-size: 14px;
+  }
+  .compare-table th {
+    text-align: left; padding: 14px 18px; background: #f5f5f5;
+    font-weight: 600; font-size: 13px; text-transform: uppercase;
+    letter-spacing: .5px; color: var(--gray-mid); border-bottom: 2px solid var(--gray);
+  }
+  .compare-table td { padding: 14px 18px; border-bottom: 1px solid var(--gray); }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table .highlight { color: var(--blue); font-weight: 600; }
+  .compare-table .featured-col { background: rgba(0,92,207,0.03); }
+
+  /* ── Timeline ── */
+  .timeline-h { display: flex; position: relative; margin-top: 40px; }
+  .timeline-h::before {
+    content: ''; position: absolute; top: 14px; left: 20px; right: 20px;
+    height: 3px; background: var(--gray); z-index: 0;
+  }
+  .timeline-step { flex: 1; position: relative; text-align: center; padding: 0 8px; }
+  .timeline-dot {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--blue);
+    margin: 0 auto 16px; position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .timeline-dot.phase2 { background: var(--mint); }
+  .timeline-dot-inner { width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+  .timeline-weeks { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--blue); font-weight: 600; margin-bottom: 6px; }
+  .timeline-step.p2 .timeline-weeks { color: var(--mint); }
+  .timeline-step h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .timeline-step p { font-size: 12px; color: var(--gray-mid); line-height: 1.5; }
+
+  /* ── Terms ── */
+  .terms-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; }
+  .term-item { padding: 14px 0; border-bottom: 1px solid var(--gray); display: flex; align-items: flex-start; gap: 12px; }
+  .term-item:last-child { border-bottom: none; }
+  .term-num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--blue); font-size: 14px; flex-shrink: 0; width: 24px; }
+  .term-text { font-size: 14px; line-height: 1.6; }
+  .term-text strong { font-weight: 600; }
+  .next-step { display: flex; align-items: flex-start; gap: 16px; padding: 20px 0; }
+  .next-step-num {
+    width: 36px; height: 36px; border-radius: 50%; background: var(--blue);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px; flex-shrink: 0;
+  }
+  .next-step-content h4 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .next-step-content p { font-size: 14px; color: var(--gray-mid); }
+
+  .cta-bottom {
+    margin-top: 48px; text-align: center; padding: 40px; background: #f7f7f7; border-radius: 12px;
+  }
+  .cta-bottom p { font-size: 15px; color: var(--gray-mid); margin-bottom: 16px; }
+  .cta-bottom a {
+    display: inline-block; background: var(--blue); color: #fff;
+    padding: 14px 36px; border-radius: 8px; font-weight: 600;
+    text-decoration: none; font-size: 15px; transition: opacity .15s;
+  }
+  .cta-bottom a:hover { opacity: .85; }
+
+  /* ── Footer ── */
+  .footer {
+    padding: 48px 64px; border-top: 1px solid var(--gray);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer img { width: 100px; opacity: .5; }
+  .footer p { font-size: 13px; color: var(--gray-mid); }
+
+  /* ── Responsive ── */
+  @media (max-width: 1024px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .hero-content, .section { padding: 60px 32px; }
+    .footer { padding: 40px 32px; }
+    .grid-2, .before-after-wrap, .pricing-grid, .terms-grid { grid-template-columns: 1fr; }
+    .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+    .hero { min-height: auto; }
+    .hero-content { min-height: auto; }
+    .arrow-circle { display: none; }
+    .timeline-h { flex-direction: column; gap: 8px; }
+    .timeline-h::before { display: none; }
+    .timeline-step { text-align: left; display: flex; align-items: flex-start; gap: 16px; padding: 12px 0; }
+    .timeline-dot { margin: 0; flex-shrink: 0; }
+    .timeline-weeks { text-align: left; }
+  }
+  @media (max-width: 600px) {
+    .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 32px; }
+    .section-title { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <img src="cde-logo-white.png" alt="CDE" class="sidebar-logo">
+    <div class="sidebar-title">Proposal for Agrial Middle East</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-group">
+      <div class="sidebar-group-label">Overview</div>
+      <a href="#opportunity" class="sidebar-link" data-section="opportunity">The Opportunity</a>
+      <a href="#approach" class="sidebar-link" data-section="approach">Our Approach</a>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-group-label">Packages</div>
+      <a href="#visibility" class="sidebar-link" data-section="visibility">Visibility</a>
+      <a href="#impact" class="sidebar-link" data-section="impact">Impact</a>
+      <a href="#compare" class="sidebar-link" data-section="compare">Side by Side</a>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-group-label">Plan</div>
+      <a href="#adspend" class="sidebar-link" data-section="adspend">Ad Budget Guide</a>
+      <a href="#timeline" class="sidebar-link" data-section="timeline">Timeline</a>
+      <a href="#terms" class="sidebar-link" data-section="terms">Terms & Next Steps</a>
+    </div>
+  </nav>
+  <div class="sidebar-cta">
+    <a href="mailto:balaji@cd-expansion.com">balaji@cd-expansion.com</a>
+    <p>Let's talk</p>
+  </div>
+</aside>
+
+<!-- ═══════════ MAIN CONTENT ═══════════ -->
+<div class="main">
+
+  <!-- ── Hero ── -->
+  <section class="hero" id="hero">
+    <div class="hero-canvas-wrap">
+      <canvas id="hero-canvas"></canvas>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">Prepared for Agrial Middle East</div>
+      <h1>Put Soignon & Maestrella in front of the people who'll buy them.</h1>
+      <p class="hero-subtitle">Your social team creates great content. We make sure the right people see it &mdash; and can find your products in stores.</p>
+      <p class="hero-mission">A paid media partnership between Agrial Middle East and Core Digital Expansion.</p>
+    </div>
+  </section>
+
+  <!-- ── The Opportunity ── -->
+  <section class="section" id="opportunity">
+    <div class="section-label">The Opportunity</div>
+    <h2 class="section-title">Great content alone won't build your audience.</h2>
+    <p class="section-desc">Puck Arabia has 195K followers. Almarai has 777K. Boursin and President Arabia are running chef collaborations and seasonal campaigns year-round. Maestrella doesn't have an Instagram page yet, and Soignon Arabia is starting from a small base. Organic content takes years to close that gap. Paid ads close it in months.</p>
+
+    <div class="before-after-wrap">
+      <div class="card card-muted">
+        <h3>Organic Only</h3>
+        <h4>Slow build, limited reach</h4>
+        <ul>
+          <li><span class="icon icon-x">&#10005;</span> Posts only reach existing followers</li>
+          <li><span class="icon icon-x">&#10005;</span> Competitors outspend you on visibility</li>
+          <li><span class="icon icon-x">&#10005;</span> No way to target specific audiences</li>
+          <li><span class="icon icon-x">&#10005;</span> No data on what drives store visits</li>
+          <li><span class="icon icon-x">&#10005;</span> Growth depends entirely on the algorithm</li>
+        </ul>
+      </div>
+      <div class="card card-dark">
+        <h3>Organic + Paid</h3>
+        <h4>Targeted reach, measurable results</h4>
+        <ul>
+          <li><span class="icon icon-check">&#10003;</span> Reach food lovers who've never heard of you</li>
+          <li><span class="icon icon-check">&#10003;</span> Target by location, interest, and behavior</li>
+          <li><span class="icon icon-check">&#10003;</span> Ads built specifically for first impressions</li>
+          <li><span class="icon icon-check">&#10003;</span> Track who's looking for your products in stores</li>
+          <li><span class="icon icon-check">&#10003;</span> Scale what works, cut what doesn't</li>
+        </ul>
+      </div>
+      <div class="arrow-circle">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7l7 7-7 7" stroke="#fff" stroke-width="2" fill="none"/></svg>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="stat-card">
+        <div class="big">777K</div>
+        <div class="label">Almarai followers</div>
+      </div>
+      <div class="stat-card">
+        <div class="big">195K</div>
+        <div class="label">Puck Arabia followers</div>
+      </div>
+      <div class="stat-card">
+        <div class="big">0</div>
+        <div class="label">Maestrella Arabia page</div>
+      </div>
+      <div class="stat-card">
+        <div class="big">3</div>
+        <div class="label">Markets to reach (UAE, KSA, Lebanon)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Our Approach ── -->
+  <section class="section section-dark" id="approach">
+    <div class="section-label">Our Approach</div>
+    <h2 class="section-title" style="color: #fff;">Why organic content and ad creative are different.</h2>
+    <p class="section-desc">The content your social team creates is built to engage your existing followers &mdash; beautiful food shots, recipes, brand storytelling. That works great organically. But paid ads are shown to people who've never heard of you. They're scrolling fast.</p>
+
+    <div class="grid-3">
+      <div class="card card-dark">
+        <h3>Organic Content</h3>
+        <h4>Built for your followers</h4>
+        <ul>
+          <li><span class="icon icon-check">&#10003;</span> Brand storytelling and lifestyle imagery</li>
+          <li><span class="icon icon-check">&#10003;</span> Recipe videos and cooking inspiration</li>
+          <li><span class="icon icon-check">&#10003;</span> Community engagement and conversation</li>
+          <li><span class="icon icon-check">&#10003;</span> Works best when people already know you</li>
+        </ul>
+      </div>
+      <div class="card card-dark">
+        <h3>Boosted Posts</h3>
+        <h4>Amplify what's already working</h4>
+        <ul>
+          <li><span class="icon icon-check">&#10003;</span> Take your best organic posts to a wider audience</li>
+          <li><span class="icon icon-check">&#10003;</span> Simple, low-risk way to increase reach</li>
+          <li><span class="icon icon-check">&#10003;</span> We select the top performers to promote</li>
+          <li><span class="icon icon-check">&#10003;</span> Good starting point while building data</li>
+        </ul>
+      </div>
+      <div class="card card-dark">
+        <h3>Ad-Specific Creative</h3>
+        <h4>Built for first impressions</h4>
+        <ul>
+          <li><span class="icon icon-check">&#10003;</span> Clear product focus in under 2 seconds</li>
+          <li><span class="icon icon-check">&#10003;</span> Text overlays that communicate value instantly</li>
+          <li><span class="icon icon-check">&#10003;</span> Calls to action that drive a next step</li>
+          <li><span class="icon icon-check">&#10003;</span> Designed for people who don't know you yet</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top: 32px; padding: 24px 28px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;">
+      <p style="font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.7;">We use both approaches together. Your social team's organic content gets boosted to reach more people, while we design original ad concepts with stronger hooks, product callouts, and promotional messaging &mdash; each sized for feed and stories, with a revision round included. Built specifically to stop the scroll for someone seeing Soignon or Maestrella for the first time.</p>
+    </div>
+  </section>
+
+  <!-- ── Package 1: Visibility ── -->
+  <section class="section" id="visibility">
+    <div class="section-label">Package 1</div>
+    <h2 class="section-title">Visibility</h2>
+    <p class="section-desc">Get your brands in front of the right people. We run paid Instagram ads for both Soignon and Maestrella, boosting your best organic content and designing original ad concepts to extend your reach.</p>
+
+    <div class="pricing-grid">
+      <div class="pricing-block border-blue">
+        <div class="pkg-label" style="color: var(--blue);">One-Time</div>
+        <h4>Setup</h4>
+        <div class="big-price">5,000 AED</div>
+        <div class="price-sub">Both brands included</div>
+        <ul>
+          <li><span class="icon">&#10003;</span> Ad accounts created and configured for both brands</li>
+          <li><span class="icon">&#10003;</span> Audience targeting built out (demographics, interests, locations)</li>
+          <li><span class="icon">&#10003;</span> Campaign structure ready to launch</li>
+          <li><span class="icon">&#10003;</span> Reporting setup</li>
+        </ul>
+      </div>
+      <div class="pricing-block border-mint">
+        <div class="pkg-label" style="color: var(--mint);">Recurring</div>
+        <h4>Monthly Retainer</h4>
+        <div class="big-price">6,000 AED</div>
+        <div class="price-sub">per month / both brands</div>
+        <ul>
+          <li><span class="icon">&#10003;</span> 8&ndash;12 top organic posts boosted per month across both brands</li>
+          <li><span class="icon">&#10003;</span> Dedicated paid campaigns for reach and video views</li>
+          <li><span class="icon">&#10003;</span> 3&ndash;4 original ad concepts per month, each in 2 sizes (feed + story)</li>
+          <li><span class="icon">&#10003;</span> 1 round of revisions per concept included</li>
+          <li><span class="icon">&#10003;</span> Monthly performance report</li>
+        </ul>
+        <div class="note">Recommended ad budget: 5,000&ndash;8,000 AED/mo (paid directly to Meta, separate from this fee)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Package 2: Impact ── -->
+  <section class="section section-gray" id="impact">
+    <div class="section-label">Package 2</div>
+    <h2 class="section-title">Impact</h2>
+    <p class="section-desc">Know if it's actually working. Everything in Visibility, plus we build a "Where to Buy" page for each brand. Now your ads send people somewhere &mdash; a page showing which stores carry your cheese, with links and directions.</p>
+
+    <div style="background: rgba(0,92,207,0.04); border: 1px solid rgba(0,92,207,0.12); border-radius: 12px; padding: 24px 28px; margin-bottom: 32px;">
+      <p style="font-size: 16px; color: var(--black); font-weight: 600; margin-bottom: 8px;">The difference in your monthly report:</p>
+      <p style="font-size: 15px; color: var(--gray-mid); line-height: 1.7;">
+        Visibility tells you: <em>"300,000 people saw your ad."</em><br>
+        Impact tells you: <strong>"412 people looked up where to buy Maestrella this month."</strong>
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="pricing-block border-blue featured">
+        <div class="pkg-label" style="color: var(--blue);">One-Time</div>
+        <h4>Setup</h4>
+        <div class="big-price">12,000 AED</div>
+        <div class="price-sub">Both brands included</div>
+        <ul>
+          <li><span class="icon">&#10003;</span> Everything in Visibility setup</li>
+          <li><span class="icon">&#10003;</span> "Where to Buy" landing page per brand</li>
+          <li><span class="icon">&#10003;</span> Store list with links to retailers (Carrefour, Spinneys, Lulu, etc.)</li>
+          <li><span class="icon">&#10003;</span> Tracking installed to measure every click and visit</li>
+        </ul>
+      </div>
+      <div class="pricing-block border-mint">
+        <div class="pkg-label" style="color: var(--mint);">Recurring</div>
+        <h4>Monthly Retainer</h4>
+        <div class="big-price">9,000 AED</div>
+        <div class="price-sub">per month / both brands</div>
+        <ul>
+          <li><span class="icon">&#10003;</span> Everything in Visibility monthly</li>
+          <li><span class="icon">&#10003;</span> 4&ndash;5 original ad concepts per month, each in 2 sizes (feed + story)</li>
+          <li><span class="icon">&#10003;</span> 1 round of revisions per concept included</li>
+          <li><span class="icon">&#10003;</span> Ads that send people to your store locator</li>
+          <li><span class="icon">&#10003;</span> Reporting: store page visits, retailer clicks, city-level interest</li>
+          <li><span class="icon">&#10003;</span> Page updates for new products and seasonal moments</li>
+        </ul>
+        <div class="note">Recommended ad budget: 7,000&ndash;12,000 AED/mo (paid directly to Meta, separate from this fee)</div>
+      </div>
+    </div>
+
+    <div class="callout callout-blue">
+      <strong>Ad budget is always separate.</strong> You pay Meta directly for the ads. Our fee covers campaign management, strategy, creative, and reporting. You control the spend &mdash; we make sure it's spent well.
+    </div>
+  </section>
+
+  <!-- ── Side by Side ── -->
+  <section class="section" id="compare">
+    <div class="section-label">Comparison</div>
+    <h2 class="section-title">Side by side.</h2>
+    <p class="section-desc">Both packages cover both brands (Soignon Arabia + Maestrella Arabia). Impact adds a trackable destination so you can measure real interest, not just views.</p>
+
+    <div class="compare-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th style="width: 40%;">Feature</th>
+            <th style="width: 30%;">Visibility</th>
+            <th class="featured-col" style="width: 30%;">Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Setup fee</strong></td>
+            <td>5,000 AED</td>
+            <td class="featured-col highlight">12,000 AED</td>
+          </tr>
+          <tr>
+            <td><strong>Monthly fee</strong></td>
+            <td>6,000 AED/mo</td>
+            <td class="featured-col highlight">9,000 AED/mo</td>
+          </tr>
+          <tr>
+            <td><strong>Recommended ad budget</strong></td>
+            <td>5,000&ndash;8,000 AED/mo</td>
+            <td class="featured-col">7,000&ndash;12,000 AED/mo</td>
+          </tr>
+          <tr>
+            <td><strong>Boosted organic posts</strong></td>
+            <td>8&ndash;12/month</td>
+            <td class="featured-col">8&ndash;12/month</td>
+          </tr>
+          <tr>
+            <td><strong>Ad concepts (each in 2 sizes)</strong></td>
+            <td>3&ndash;4/month</td>
+            <td class="featured-col">4&ndash;5/month</td>
+          </tr>
+          <tr>
+            <td><strong>Revision rounds</strong></td>
+            <td>1 per concept</td>
+            <td class="featured-col">1 per concept</td>
+          </tr>
+          <tr>
+            <td><strong>Paid campaigns</strong></td>
+            <td>Reach + Video Views</td>
+            <td class="featured-col">Reach + Video Views + Traffic</td>
+          </tr>
+          <tr>
+            <td><strong>"Where to Buy" pages</strong></td>
+            <td>&mdash;</td>
+            <td class="featured-col highlight">Included (one per brand)</td>
+          </tr>
+          <tr>
+            <td><strong>What your report tells you</strong></td>
+            <td>People reached, views, engagement</td>
+            <td class="featured-col"><strong>People who searched for your product in stores</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── Ad Budget Guide ── -->
+  <section class="section section-gray" id="adspend">
+    <div class="section-label">Ad Budget Guide</div>
+    <h2 class="section-title">Recommended ad spend by phase.</h2>
+    <p class="section-desc">Ad budget is separate from our management fee &mdash; you pay Meta directly. Here's what we recommend at each stage to get meaningful results across both brands.</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Launch</h3>
+        <h4>Months 1&ndash;3</h4>
+        <ul>
+          <li><span class="icon" style="color: var(--blue);">&#9679;</span> <strong>5,000&ndash;8,000 AED/mo</strong> total across both brands</li>
+          <li><span class="icon" style="color: var(--blue);">&#9679;</span> Focus: build initial audience and learn what content resonates as ads</li>
+          <li><span class="icon" style="color: var(--blue);">&#9679;</span> Estimated reach: 150K&ndash;300K impressions/month</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Growth</h3>
+        <h4>Months 4&ndash;6</h4>
+        <ul>
+          <li><span class="icon" style="color: var(--blue);">&#9679;</span> <strong>7,000&ndash;12,000 AED/mo</strong> total</li>
+          <li><span class="icon" style="color: var(--blue);">&#9679;</span> Focus: drive traffic to store locator (Impact) or scale reach (Visibility)</li>
+          <li><span class="icon" style="color: var(--blue);">&#9679;</span> Back to School campaign for Maestrella launch</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Scale</h3>
+        <h4>Month 7+</h4>
+        <ul>
+          <li><span class="icon" style="color: var(--blue);">&#9679;</span> <strong>12,000&ndash;17,000 AED/mo</strong> total</li>
+          <li><span class="icon" style="color: var(--blue);">&#9679;</span> Expand to KSA and Lebanon</li>
+          <li><span class="icon" style="color: var(--blue);">&#9679;</span> Seasonal campaigns (Ramadan, Eid, new SKU launches)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: 32px;">
+      <strong>Your competitors are investing heavily.</strong> Puck Arabia (195K followers), Almarai (777K), Boursin, and President Arabia all run regular paid promotions and chef collaborations. The recommended budgets above are designed to build meaningful visibility in the UAE market within the first 90 days, with room to scale into KSA and Lebanon as results come in.
+    </div>
+  </section>
+
+  <!-- ── Timeline ── -->
+  <section class="section" id="timeline">
+    <div class="section-label">Timeline</div>
+    <h2 class="section-title">From setup to scale.</h2>
+
+    <div class="timeline-h">
+      <div class="timeline-step">
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+        <div>
+          <div class="timeline-weeks">Week 1&ndash;2</div>
+          <h4>Setup</h4>
+          <p>Ad accounts, audiences, campaign structure, store locator pages (Impact)</p>
+        </div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+        <div>
+          <div class="timeline-weeks">Week 3&ndash;4</div>
+          <h4>Launch</h4>
+          <p>First boosted posts live, initial ad campaigns running, first creatives delivered</p>
+        </div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+        <div>
+          <div class="timeline-weeks">Month 2&ndash;3</div>
+          <h4>Optimize</h4>
+          <p>Refine audiences, test creative formats, identify top-performing content types</p>
+        </div>
+      </div>
+      <div class="timeline-step p2">
+        <div class="timeline-dot phase2"><div class="timeline-dot-inner"></div></div>
+        <div>
+          <div class="timeline-weeks">Month 4&ndash;6</div>
+          <h4>Grow</h4>
+          <p>Scale spend, Back to School Maestrella campaign, expand audiences</p>
+        </div>
+      </div>
+      <div class="timeline-step p2">
+        <div class="timeline-dot phase2"><div class="timeline-dot-inner"></div></div>
+        <div>
+          <div class="timeline-weeks">Month 7+</div>
+          <h4>Expand</h4>
+          <p>KSA + Lebanon targeting, seasonal campaigns, new SKU launches</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Terms & Next Steps ── -->
+  <section class="section section-gray" id="terms">
+    <div class="section-label">Logistics</div>
+    <h2 class="section-title">Terms & next steps.</h2>
+    <div style="height: 16px;"></div>
+
+    <div class="terms-grid">
+      <div>
+        <div class="term-item">
+          <div class="term-num">01</div>
+          <div class="term-text"><strong>Currency:</strong> All pricing in AED. Invoiced monthly.</div>
+        </div>
+        <div class="term-item">
+          <div class="term-num">02</div>
+          <div class="term-text"><strong>Setup fee:</strong> Due before work begins. Covers account creation, audience architecture, and store locator pages (Impact only).</div>
+        </div>
+        <div class="term-item">
+          <div class="term-num">03</div>
+          <div class="term-text"><strong>Minimum commitment:</strong> 3 months. Organic social takes time to compound &mdash; paid needs the same runway to optimize.</div>
+        </div>
+        <div class="term-item">
+          <div class="term-num">04</div>
+          <div class="term-text"><strong>Ad spend:</strong> Separate from management fee. Paid directly by Agrial to Meta. We recommend, you approve.</div>
+        </div>
+        <div class="term-item">
+          <div class="term-num">05</div>
+          <div class="term-text"><strong>Scope changes:</strong> Additional platforms (TikTok, YouTube) or markets quoted separately.</div>
+        </div>
+        <div class="term-item">
+          <div class="term-num">06</div>
+          <div class="term-text"><strong>Reporting:</strong> Monthly report delivered within 5 business days of month-end. Quarterly strategy review call included.</div>
+        </div>
+      </div>
+      <div>
+        <div class="next-step">
+          <div class="next-step-num">1</div>
+          <div class="next-step-content">
+            <h4>Choose your package</h4>
+            <p>Visibility or Impact &mdash; we can always upgrade later.</p>
+          </div>
+        </div>
+        <div class="next-step">
+          <div class="next-step-num">2</div>
+          <div class="next-step-content">
+            <h4>Kickoff call</h4>
+            <p>Align on brand guidelines, target audiences, content access, and launch timeline.</p>
+          </div>
+        </div>
+        <div class="next-step">
+          <div class="next-step-num">3</div>
+          <div class="next-step-content">
+            <h4>Ads live within 2 weeks</h4>
+            <p>We move fast. Setup and first campaigns launch within the first two weeks.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-bottom">
+      <p>Ready to get Soignon and Maestrella in front of the right audience?</p>
+      <a href="mailto:balaji@cd-expansion.com">Get started &rarr;</a>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <div class="footer">
+    <img src="cde-logo-black.png" alt="Core Digital Expansion">
+    <p>Core Digital Expansion &mdash; 2026</p>
+  </div>
+
+</div>
+
+<!-- ── Scroll Spy ── -->
+<script>
+(function(){
+  var links = document.querySelectorAll('.sidebar-link[data-section]');
+  if (!links.length) return;
+  var sections = [];
+  links.forEach(function(link){
+    var id = link.getAttribute('data-section');
+    var el = document.getElementById(id);
+    if (el) sections.push({ el: el, link: link });
+  });
+  function onScroll(){
+    var scrollY = window.scrollY + 120;
+    var current = null;
+    sections.forEach(function(s){
+      if (s.el.offsetTop <= scrollY) current = s;
+    });
+    links.forEach(function(l){ l.classList.remove('active'); });
+    if (current) current.link.classList.add('active');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+<script src="hero-canvas.js"></script>
+</body>
+</html>
